@@ -6,15 +6,12 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { 
   LayoutDashboard, 
+  Calculator, 
   FileCheck, 
   BrainCircuit, 
-  History, 
-  Map, 
   ShieldCheck, 
-  Scaling,
-  Landmark,
-  TreeDeciduous,
-  FileSearch
+  History,
+  TreeDeciduous
 } from "lucide-react"
 
 import {
@@ -31,19 +28,14 @@ import {
 
 const navItems = [
   {
-    title: "Painel Geral",
+    title: "Início",
     href: "/",
     icon: LayoutDashboard,
   },
   {
-    title: "Conformidade (CAR/ITR)",
-    href: "/compliance",
-    icon: FileCheck,
-  },
-  {
-    title: "Inteligência de Preços",
-    href: "/pricing",
-    icon: Scaling,
+    title: "Simulador de Valores",
+    href: "/simulator",
+    icon: Calculator,
   },
   {
     title: "Governança AI",
@@ -51,12 +43,17 @@ const navItems = [
     icon: BrainCircuit,
   },
   {
+    title: "Conformidade",
+    href: "/compliance",
+    icon: FileCheck,
+  },
+  {
     title: "Repositório Seguro",
     href: "/repository",
     icon: ShieldCheck,
   },
   {
-    title: "Logs de Auditoria",
+    title: "Logs",
     href: "/logs",
     icon: History,
   },
@@ -67,19 +64,20 @@ export function AppSidebar() {
 
   return (
     <Sidebar variant="sidebar" collapsible="icon">
-      <SidebarHeader className="h-16 flex items-center justify-center border-b border-sidebar-border px-6">
+      <SidebarHeader className="h-20 flex items-center justify-center border-b border-sidebar-border px-6">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
-            <TreeDeciduous className="text-white w-5 h-5" />
+          <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center shadow-lg">
+            <TreeDeciduous className="text-white w-6 h-6" />
           </div>
-          <span className="text-xl font-bold text-white tracking-tight group-data-[collapsible=icon]:hidden">
-            VLS Systems
-          </span>
+          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+            <span className="text-xl font-black text-white tracking-tighter">VLS Systems</span>
+            <span className="text-[10px] text-white/50 font-bold uppercase tracking-widest">Audit & AI</span>
+          </div>
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-sidebar-foreground/50 px-4">Menu Principal</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sidebar-foreground/50 px-4 mt-4 uppercase text-[10px] font-black tracking-widest">Módulos</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -88,10 +86,11 @@ export function AppSidebar() {
                     asChild
                     isActive={pathname === item.href}
                     tooltip={item.title}
+                    className="h-12"
                   >
-                    <Link href={item.href} className="flex items-center gap-3">
+                    <Link href={item.href} className="flex items-center gap-3 px-4">
                       <item.icon className="w-5 h-5" />
-                      <span>{item.title}</span>
+                      <span className="font-medium">{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
