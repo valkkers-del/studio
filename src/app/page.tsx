@@ -1,197 +1,302 @@
+"use client"
 
+import { useState, useMemo } from "react"
 import { 
-  TrendingUp, 
-  Map, 
+  Calculator, 
+  FileCheck, 
   ShieldCheck, 
-  Clock, 
-  AlertTriangle,
-  ArrowUpRight,
-  ArrowDownRight
+  FileText, 
+  Plus, 
+  TrendingUp, 
+  CheckCircle2, 
+  AlertCircle,
+  Sparkles,
+  Loader2,
+  Trash2,
+  ChevronRight,
+  Map,
+  BookOpen
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Badge } from "@/components/ui/badge"
+import { Checkbox } from "@/components/ui/checkbox"
+import { useToast } from "@/hooks/use-toast"
+import { generateTechnicalReport, type TechnicalReportOutput } from "@/ai/flows/generate-technical-report-flow"
 
-export default function Dashboard() {
-  const properties = [
-    { id: "001", name: "Fazenda Sol Poente", state: "MT", value: "R$ 12.5M", change: "+4.2%", trend: "up" },
-    { id: "002", name: "Recanto da Serra", state: "GO", value: "R$ 8.2M", change: "-1.5%", trend: "down" },
-    { id: "003", name: "Pampa Verde", state: "RS", value: "R$ 15.7M", change: "+2.8%", trend: "up" },
-    { id: "004", name: "Vale Dourado", state: "MS", value: "R$ 10.1M", change: "+0.5%", trend: "up" },
-  ]
+interface Sample {
+  id: string
+  source: string
+  value: number
+  note: string
+}
+
+export default function AuditDashboard() {
+  const { toast } = useToast()
+  const [propertyName, setPropertyName] = useState("Fazenda Imperial")
+  const [samples, setSamples] = useState<Sample[]>([
+    { id: "1", source: "Imobiliária Rural Sul", value: 85000, note: "Terras de cultura" },
+    { id: "2", source: "Leilão Regional", value: 72000, note: "Pecuária extensiva" },
+    { id: "3", source: "Pesquisa Direta VLS", value: 78000, note: "Média ponderada local" },
+  ])
+  const [compliance, setCompliance] = useState({
+    car: true,
+    ccir: true,
+    itr: false,
+    geo: false,
+  })
+  
+  const [newSource, setNewSource] = useState("")
+  const [newValue, setNewValue] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [report, setReport] = useState<TechnicalReportOutput | null>(null)
+
+  const averagePerAlqueire = useMemo(() => {
+    if (samples.length === 0) return 0
+    return samples.reduce((acc, curr) => acc + curr.value, 0) / samples.length
+  }, [samples])
+
+  const addSample = () => {
+    if (!newSource || !newValue) return
+    setSamples([...samples, { 
+      id: Math.random().toString(), 
+      source: newSource, 
+      value: parseFloat(newValue),
+      note: "Amostra manual"
+    }])
+    setNewSource("")
+    setNewValue("")
+  }
+
+  const removeSample = (id: string) => {
+    setSamples(samples.filter(s => s.id !== id))
+  }
+
+  const handleGenerateReport = async () => {
+    setLoading(true)
+    try {
+      const result = await generateTechnicalReport({
+        propertyName,
+        averagePricePerAlqueire: averagePerAlqueire,
+        complianceStatus: compliance,
+        samplingData: samples.map(s => ({ 
+          source: s.source, 
+          valuePerAlqueire: s.value, 
+          description: s.note 
+        }))
+      })
+      setReport(result)
+      toast({
+        title: "Laudo Gerado com Sucesso",
+        description: "A inteligência artificial concluiu a análise de argumentação.",
+      })
+    } catch (error) {
+      toast({
+        title: "Erro ao gerar laudo",
+        variant: "destructive",
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-primary font-headline">Painel Analítico de Auditoria</h1>
-          <p className="text-muted-foreground">Visão geral do portfólio de propriedades rurais e governança.</p>
+    <div className="max-w-6xl mx-auto space-y-6 pb-12 animate-in fade-in duration-700">
+      {/* Header Mobile Optimized */}
+      <header className="flex flex-col gap-2 px-1">
+        <div className="flex items-center gap-2">
+          <Badge variant="outline" className="text-accent border-accent/30 bg-accent/5">VLS SYSTEMS</Badge>
+          <div className="h-px flex-1 bg-gradient-to-r from-accent/30 to-transparent" />
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" className="gap-2">
-            <Clock className="w-4 h-4" />
-            Exportar Relatório
-          </Button>
-          <Button size="sm" className="gap-2 bg-primary">
-            <Map className="w-4 h-4" />
-            Nova Propriedade
-          </Button>
-        </div>
+        <h1 className="text-3xl font-extrabold tracking-tight text-primary font-headline">Auditoria Patrimonial</h1>
+        <p className="text-sm text-muted-foreground max-w-md">Controle de conformidade e avaliação de mercado com inteligência de argumentação.</p>
       </header>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Área Total Gerenciada</CardTitle>
-            <Map className="h-4 w-4 text-accent" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">42.500 ha</div>
-            <p className="text-xs text-muted-foreground">
-              +12% em relação ao mês anterior
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Conformidade Média</CardTitle>
-            <ShieldCheck className="h-4 w-4 text-accent" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">94.2%</div>
-            <p className="text-xs text-muted-foreground">
-              4 certificações com pendências
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">VAB Portfólio</CardTitle>
-            <TrendingUp className="h-4 w-4 text-accent" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">R$ 142.8M</div>
-            <p className="text-xs text-muted-foreground">
-              Estimativa baseada em amostragem
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="shadow-sm border-destructive/20 bg-destructive/5">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Alertas Críticos</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-destructive" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-destructive">03</div>
-            <p className="text-xs text-muted-foreground">
-              Certidões ITR vencendo em 7 dias
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <div className="grid gap-6 md:grid-cols-12">
+        {/* Market Sampling Section */}
+        <div className="md:col-span-8 space-y-6">
+          <Card className="border-accent/10 shadow-sm overflow-hidden">
+            <CardHeader className="bg-muted/30 pb-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-lg font-headline flex items-center gap-2">
+                    <Calculator className="w-5 h-5 text-accent" />
+                    Amostragem de Mercado
+                  </CardTitle>
+                  <CardDescription>Cálculo de média real por alqueire (Pesquisa Imobiliária)</CardDescription>
+                </div>
+                <div className="text-right">
+                  <span className="text-xs uppercase text-muted-foreground font-bold">Média Regional</span>
+                  <div className="text-xl font-bold text-accent">R$ {averagePerAlqueire.toLocaleString()}</div>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Input 
+                    placeholder="Fonte/Imobiliária" 
+                    value={newSource}
+                    onChange={(e) => setNewSource(e.target.value)}
+                    className="flex-1"
+                  />
+                  <Input 
+                    type="number" 
+                    placeholder="Valor/Alqueire (R$)" 
+                    value={newValue}
+                    onChange={(e) => setNewValue(e.target.value)}
+                    className="w-full sm:w-40"
+                  />
+                  <Button onClick={addSample} size="icon" className="shrink-0 bg-accent">
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-lg font-headline">Propriedades sob Auditoria</CardTitle>
-            <CardDescription>Principais ativos em monitoramento jurídico e mercadológico.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Propriedade</TableHead>
-                  <TableHead>Estado</TableHead>
-                  <TableHead>Avaliação</TableHead>
-                  <TableHead>Tendência</TableHead>
-                  <TableHead className="text-right">Ação</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {properties.map((prop) => (
-                  <TableRow key={prop.id}>
-                    <TableCell className="font-medium">{prop.name}</TableCell>
-                    <TableCell>{prop.state}</TableCell>
-                    <TableCell>{prop.value}</TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-1">
-                        {prop.trend === 'up' ? (
-                          <ArrowUpRight className="w-4 h-4 text-accent" />
-                        ) : (
-                          <ArrowDownRight className="w-4 h-4 text-destructive" />
-                        )}
-                        <span className={prop.trend === 'up' ? 'text-accent' : 'text-destructive'}>
-                          {prop.change}
-                        </span>
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">Ver Detalhes</Button>
-                    </TableCell>
-                  </TableRow>
+                <div className="rounded-md border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/50">
+                        <TableHead className="text-xs font-bold uppercase">Fonte do Dado</TableHead>
+                        <TableHead className="text-xs font-bold uppercase text-right">Valor/Alqueire</TableHead>
+                        <TableHead className="w-[50px]"></TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {samples.map((s) => (
+                        <TableRow key={s.id}>
+                          <TableCell className="font-medium text-sm">
+                            {s.source}
+                            <div className="text-[10px] text-muted-foreground">{s.note}</div>
+                          </TableCell>
+                          <TableCell className="text-right font-mono text-sm">
+                            R$ {s.value.toLocaleString()}
+                          </TableCell>
+                          <TableCell>
+                            <Button variant="ghost" size="icon" onClick={() => removeSample(s.id)} className="h-8 w-8 text-destructive">
+                              <Trash2 className="w-3 h-3" />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Compliance Checklist */}
+          <Card className="border-accent/10 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-lg font-headline flex items-center gap-2">
+                <FileCheck className="w-5 h-5 text-accent" />
+                Certidões Obrigatórias
+              </CardTitle>
+              <CardDescription>Checklist de regularidade para segurança jurídica do ativo.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { id: 'car', label: 'CAR (Cadastro Ambiental Rural)' },
+                  { id: 'ccir', label: 'CCIR (Certificado de Imóvel Rural)' },
+                  { id: 'itr', label: 'ITR (Imposto Territorial Rural)' },
+                  { id: 'geo', label: 'Georreferenciamento (INCRA)' },
+                ].map((item) => (
+                  <div key={item.id} className="flex items-center space-x-3 p-3 rounded-lg border bg-muted/20 hover:bg-muted/40 transition-colors">
+                    <Checkbox 
+                      id={item.id} 
+                      checked={compliance[item.id as keyof typeof compliance]}
+                      onCheckedChange={(checked) => setCompliance(prev => ({ ...prev, [item.id]: !!checked }))}
+                    />
+                    <label htmlFor={item.id} className="text-sm font-medium leading-none cursor-pointer flex-1">
+                      {item.label}
+                    </label>
+                    {compliance[item.id as keyof typeof compliance] ? (
+                      <CheckCircle2 className="w-4 h-4 text-accent" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 text-destructive" />
+                    )}
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
-        <Card className="col-span-3 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-lg font-headline">Resumo de Governança</CardTitle>
-            <CardDescription>Status das obrigações acessórias obrigatórias.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span>CAR (Cadastro Ambiental Rural)</span>
-                <Badge variant="default" className="bg-accent">98% Em Dia</Badge>
-              </div>
-              <div className="w-full bg-secondary h-2 rounded-full overflow-hidden">
-                <div className="bg-accent h-full w-[98%] transition-all" />
-              </div>
+        {/* Action & Result Side Section */}
+        <div className="md:col-span-4 space-y-6">
+          <Card className="bg-primary text-primary-foreground border-none overflow-hidden shadow-xl">
+            <div className="absolute top-0 right-0 p-4 opacity-10">
+              <Map className="w-24 h-24" />
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span>CCIR (Certificado de Imóvel Rural)</span>
-                <Badge variant="default" className="bg-accent">92% Em Dia</Badge>
+            <CardHeader className="relative z-10">
+              <CardTitle className="text-xl font-headline text-white">Auditoria Final</CardTitle>
+              <CardDescription className="text-white/60">Gere o laudo técnico com argumentação explicativa baseada em IA.</CardDescription>
+            </CardHeader>
+            <CardContent className="relative z-10 space-y-6">
+              <div className="space-y-1">
+                <label className="text-xs font-bold uppercase opacity-60">Nome da Propriedade</label>
+                <Input 
+                  value={propertyName}
+                  onChange={(e) => setPropertyName(e.target.value)}
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/30 focus-visible:ring-accent"
+                />
               </div>
-              <div className="w-full bg-secondary h-2 rounded-full overflow-hidden">
-                <div className="bg-accent h-full w-[92%] transition-all" />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span>ITR (Imposto Territorial Rural)</span>
-                <Badge variant="destructive">85% Alerta</Badge>
-              </div>
-              <div className="w-full bg-secondary h-2 rounded-full overflow-hidden">
-                <div className="bg-destructive/60 h-full w-[85%] transition-all" />
-              </div>
-            </div>
-            
-            <div className="pt-4 border-t mt-4">
-              <h4 className="text-sm font-semibold mb-2">Próximos Vencimentos</h4>
-              <div className="space-y-2">
-                <div className="text-xs flex justify-between items-center p-2 rounded bg-muted/50">
-                  <span>ITR - Fazenda Sol Poente</span>
-                  <span className="font-mono text-destructive">14/10/2023</span>
+              
+              <div className="p-4 rounded-lg bg-white/5 border border-white/10">
+                <div className="flex items-center justify-between text-xs mb-2 opacity-70">
+                  <span>PONTUAÇÃO TÉCNICA</span>
+                  <span>75/100</span>
                 </div>
-                <div className="text-xs flex justify-between items-center p-2 rounded bg-muted/50">
-                  <span>CCIR - Recanto da Serra</span>
-                  <span className="font-mono text-amber-600">22/11/2023</span>
+                <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                  <div className="h-full bg-accent w-3/4" />
                 </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+
+              <Button 
+                onClick={handleGenerateReport}
+                disabled={loading}
+                className="w-full bg-accent hover:bg-accent/90 text-white font-bold h-12 gap-2 shadow-lg"
+              >
+                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
+                {loading ? "Processando..." : "Gerar Laudo Técnico"}
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* AI Output (only if exists) */}
+          {report && (
+            <Card className="border-accent/20 bg-accent/5 animate-in slide-in-from-right-4 duration-500">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-bold flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-accent" />
+                  Modo Argumentação
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="text-xs leading-relaxed text-muted-foreground italic border-l-2 border-accent/30 pl-3">
+                    {report.argumentation}
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t">
+                    <span className="text-[10px] font-bold uppercase text-muted-foreground">Risco Patrimonial</span>
+                    <Badge className={report.riskLevel === 'LOW' ? 'bg-accent' : 'bg-destructive'}>
+                      {report.riskLevel === 'LOW' ? 'Baixo Risco' : 'Atenção'}
+                    </Badge>
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter className="pt-0">
+                <Button variant="outline" size="sm" className="w-full text-xs gap-1">
+                  <FileText className="w-3 h-3" />
+                  Exportar PDF Profissional
+                </Button>
+              </CardFooter>
+            </Card>
+          )}
+        </div>
       </div>
     </div>
   )
