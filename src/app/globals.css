@@ -10,13 +10,13 @@
     --card-foreground: 145 45% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 145 45% 10%;
-    --primary: 145 45% 15%;
+    --primary: 145 45% 12%; /* Verde Profundo Corporativo */
     --primary-foreground: 140 15% 98%;
     --secondary: 140 20% 95%;
     --secondary-foreground: 145 45% 15%;
     --muted: 140 10% 92%;
     --muted-foreground: 145 10% 40%;
-    --accent: 142 70% 25%;
+    --accent: 142 70% 25%; /* Verde Agro Vibrante */
     --accent-foreground: 140 15% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
