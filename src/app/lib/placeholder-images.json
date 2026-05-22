@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "rural-land-1",
+      "description": "Aerial view of lush green farmland with organized crop circles.",
+      "imageUrl": "https://picsum.photos/seed/rural1/800/400",
+      "imageHint": "aerial farmland"
+    },
+    {
+      "id": "rural-land-2",
+      "description": "Close up of rich soil and young sprouts in a rural property.",
+      "imageUrl": "https://picsum.photos/seed/rural2/800/400",
+      "imageHint": "agriculture soil"
+    }
+  ]
+}
