@@ -16,15 +16,15 @@ export const PROPERTY_DATA = {
   }
 }
 
-// Market Data Simulation - Pesquisa Regional
+// Market Data Simulation - Pesquisa Regional para o Simulador
 export const getMarketData = () => {
-  const baseAlqueireValue = 92000; // Valor base na região de Morro Agudo
+  const baseAlqueireValue = 92000;
   const variance = Math.random() * 5000;
   
   return {
     pricePerAlqueire: baseAlqueireValue + variance,
     totalPatrimonialValue: (baseAlqueireValue + variance) * PROPERTY_DATA.totalAreaAlqueires,
-    pricePerTonCana: 145.50 + (Math.random() * 10), // Valor ATR
+    pricePerTonCana: 145.50 + (Math.random() * 10),
     regionalResearch: [
       { source: "Imobiliária Regional A", value: 95000 },
       { source: "Avaliadora Agro B", value: 89000 },
@@ -32,6 +32,13 @@ export const getMarketData = () => {
     ]
   }
 }
+
+// Ticker Data - Cotações de Commodities (Array para o componente MarketTicker)
+export const getTickerData = () => [
+  { name: "Açúcar (NY11)", price: 22.45, up: true },
+  { name: "Etanol Hidratado (ESALQ)", price: 2.85, up: false },
+  { name: "Cana-de-Açúcar (CONSECANA)", price: 148.90, up: true },
+]
 
 // Production Data - Cana de Açúcar
 export const getProductionData = () => {
@@ -42,7 +49,7 @@ export const getProductionData = () => {
     yieldPerHectare: tonsPerHectare,
     yieldPerAlqueire: tonsPerAlqueire,
     totalProduction: tonsPerAlqueire * PROPERTY_DATA.totalAreaAlqueires,
-    atrStatus: 142 + (Math.random() * 5), // kg/t
+    atrStatus: 142 + (Math.random() * 5),
     harvestStatus: "Em Desenvolvimento",
     riskLevel: "Baixo"
   }
