@@ -1,54 +1,48 @@
+
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, AlertCircle, Search } from "lucide-react";
-import { getEnvironmentalData } from "@/lib/property-data";
-import { useEffect, useState } from "react";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { CheckCircle2, Search, History } from "lucide-react";
 
 export function EnvironmentalAlert() {
-  const [status, setStatus] = useState<any[]>([]);
-
-  useEffect(() => {
-    setStatus(getEnvironmentalData());
-  }, []);
+  const status = [
+    { label: "CAR", status: "Regularizado", date: "Certificado Ativo" },
+    { label: "CCIR", status: "Regularizado", date: "Anuidade Paga" },
+    { label: "ITR", status: "Em Análise", date: "Exercício 2024" },
+    { label: "GEO", status: "Regularizado", date: "Averbado" },
+  ];
 
   return (
-    <Card className="border-border/40 bg-card/50">
-      <CardHeader className="py-4">
-        <CardTitle className="text-sm font-serif font-bold text-primary">Conformidade e Governança</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {status.map((item, i) => (
-          <div key={i} className="flex items-center justify-between group">
-            <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg ${item.status === 'Regularizado' ? 'bg-accent/10' : 'bg-amber-500/10'}`}>
-                {item.status === 'Regularizado' ? <CheckCircle2 className="w-4 h-4 text-accent" /> : <AlertCircle className="w-4 h-4 text-amber-500" />}
+    <div className="space-y-3">
+      {status.map((item, i) => (
+        <Card key={i} className="border-border/40 bg-card/30 hover:bg-card/50 transition-all rounded-2xl group">
+          <CardContent className="p-4 flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className={`p-2 rounded-xl ${item.status === 'Regularizado' ? 'bg-accent/10' : 'bg-primary/10'}`}>
+                <CheckCircle2 className={`w-4 h-4 ${item.status === 'Regularizado' ? 'text-accent' : 'text-primary'}`} />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-xs font-bold text-foreground">{item.label}</p>
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger>
-                        <Search className="w-3 h-3 text-muted-foreground hover:text-primary transition-colors" />
-                      </TooltipTrigger>
-                      <TooltipContent className="bg-popover border-border max-w-[200px] break-all">
-                        <p className="text-[10px] font-mono">{item.registry}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </div>
-                <p className="text-[9px] text-muted-foreground uppercase">{item.date}</p>
+                <p className="text-xs font-black text-foreground uppercase tracking-widest">{item.label}</p>
+                <p className="text-[9px] text-muted-foreground uppercase font-bold">{item.date}</p>
               </div>
             </div>
-            <Badge className={item.status === 'Regularizado' ? 'bg-accent/10 text-accent' : 'bg-amber-500/10 text-amber-500'}>
+            <Badge className={`text-[9px] font-black uppercase tracking-tighter ${
+              item.status === 'Regularizado' 
+                ? 'bg-accent/10 text-accent border-accent/20' 
+                : 'bg-primary/10 text-primary border-primary/20'
+            }`}>
               {item.status}
             </Badge>
-          </div>
-        ))}
-      </CardContent>
-    </Card>
+          </CardContent>
+        </Card>
+      ))}
+      <div className="pt-2">
+        <button className="w-full py-3 rounded-2xl border border-dashed border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:border-primary transition-all flex items-center justify-center gap-2">
+           <History className="w-3 h-3" />
+           Ver Histórico de Matrículas
+        </button>
+      </div>
+    </div>
   );
 }

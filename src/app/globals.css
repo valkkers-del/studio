@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    /* AgroVLS Premium Dark Theme - Using OKLCH as requested */
+    /* AgroVLS Premium Dark Theme - OKLCH */
     --background: 12% 0.01 145;
     --foreground: 95% 0.01 85;
     
@@ -38,6 +38,11 @@
     --ring: 72% 0.1 85;
     
     --radius: 0.75rem;
+
+    /* Custom Tokens */
+    --gold: 72% 0.1 85;
+    --emerald: 65% 0.18 145;
+    --forest: 16% 0.03 145;
   }
 }
 
@@ -50,25 +55,6 @@
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: oklch(12% 0.01 145);
-}
-
-::-webkit-scrollbar-thumb {
-  background: oklch(25% 0.03 145);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: oklch(72% 0.1 85);
-}
-
 /* Animations */
 @keyframes pulse-gold {
   0%, 100% { opacity: 1; }
@@ -77,4 +63,19 @@
 
 .animate-pulse-gold {
   animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(12% 0.01 145);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(25% 0.03 145);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(72% 0.1 85);
 }
