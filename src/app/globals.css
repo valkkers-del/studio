@@ -1,59 +1,43 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 140 15% 98%;
-    --foreground: 145 45% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 145 45% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 145 45% 10%;
-    --primary: 145 45% 12%; /* Verde Profundo Corporativo */
-    --primary-foreground: 140 15% 98%;
-    --secondary: 140 20% 95%;
-    --secondary-foreground: 145 45% 15%;
-    --muted: 140 10% 92%;
-    --muted-foreground: 145 10% 40%;
-    --accent: 142 70% 25%; /* Verde Agro Vibrante */
-    --accent-foreground: 140 15% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 140 15% 90%;
-    --input: 140 15% 90%;
-    --ring: 142 70% 25%;
+    /* AgroVLS Premium Dark Theme - Using OKLCH as requested */
+    --background: 12% 0.01 145;
+    --foreground: 95% 0.01 85;
+    
+    --card: 16% 0.03 145;
+    --card-foreground: 95% 0.01 85;
+    
+    --popover: 14% 0.02 145;
+    --popover-foreground: 95% 0.01 85;
+    
+    /* Matte Gold Primary */
+    --primary: 72% 0.1 85;
+    --primary-foreground: 12% 0.01 145;
+    
+    /* Forest Green Secondary */
+    --secondary: 20% 0.04 145;
+    --secondary-foreground: 95% 0.01 85;
+    
+    --muted: 18% 0.02 145;
+    --muted-foreground: 65% 0.02 85;
+    
+    /* Emerald Green Accent */
+    --accent: 65% 0.18 145;
+    --accent-foreground: 12% 0.01 145;
+    
+    --destructive: 55% 0.22 27;
+    --destructive-foreground: 95% 0.01 85;
+    
+    --border: 25% 0.03 145;
+    --input: 20% 0.02 145;
+    --ring: 72% 0.1 85;
+    
     --radius: 0.75rem;
-    --sidebar-background: 145 45% 12%;
-    --sidebar-foreground: 140 15% 92%;
-    --sidebar-primary: 142 70% 25%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 145 45% 18%;
-    --sidebar-accent-foreground: 140 15% 98%;
-    --sidebar-border: 145 45% 15%;
-    --sidebar-ring: 142 70% 25%;
-  }
-
-  .dark {
-    --background: 145 45% 5%;
-    --foreground: 140 15% 98%;
-    --card: 145 45% 8%;
-    --card-foreground: 140 15% 98%;
-    --popover: 145 45% 8%;
-    --popover-foreground: 140 15% 98%;
-    --primary: 142 70% 25%;
-    --primary-foreground: 145 45% 5%;
-    --secondary: 145 45% 12%;
-    --secondary-foreground: 140 15% 98%;
-    --muted: 145 45% 15%;
-    --muted-foreground: 140 10% 65%;
-    --accent: 142 70% 25%;
-    --accent-foreground: 140 15% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 140 15% 98%;
-    --border: 145 45% 15%;
-    --input: 145 45% 15%;
-    --ring: 142 70% 25%;
   }
 }
 
@@ -62,6 +46,35 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-sans antialiased;
   }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(12% 0.01 145);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(25% 0.03 145);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(72% 0.1 85);
+}
+
+/* Animations */
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
