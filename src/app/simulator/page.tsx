@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -16,7 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { getMarketData, formatCurrency, PROPERTY_DATA, getProductionData } from "@/lib/property-data"
+import { getMarketData, formatCurrency, PROPERTY_DATA, getProductionData, formatNumber } from "@/lib/property-data"
 
 export default function SimuladorDeValores() {
   const [market, setMarket] = useState<any>(null)
@@ -124,7 +125,7 @@ export default function SimuladorDeValores() {
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Inserir Valor / Alqueire (R$)</label>
                   <div className="relative">
                     <Input 
-                      placeholder="220.000,00"
+                      placeholder="450.000,00"
                       value={customAlqueire}
                       onChange={(e) => setCustomAlqueire(e.target.value)}
                       className="bg-white/10 border-white/20 text-white h-16 pl-12 font-black text-2xl rounded-2xl placeholder:text-white/20"
