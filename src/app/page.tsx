@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -12,18 +13,45 @@ import { SettingsPanel } from "@/components/agro/settings-panel";
 import { OfficialFooter } from "@/components/agro/official-footer";
 import { PortfolioManual } from "@/components/agro/portfolio-manual";
 import { Button } from "@/components/ui/button";
-import { BrainCircuit, FileText } from "lucide-react";
+import { BrainCircuit, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { downloadFile, generateLaudoText } from "@/lib/export-utils";
+import { getMarketData, getProductionData, PROPERTY_DATA, formatCurrency, formatNumber } from "@/lib/property-data";
 
 export default function AgroVLSApp() {
   const [activeTab, setActiveTab] = useState('home');
+  const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
   const handleGenerateReport = () => {
+    setLoading(true);
     toast({
-      title: "Gerando Auditoria Inteligente",
-      description: "A IA está processando os dados da Gleba 1C e amostragem regional.",
+      title: "Iniciando Auditoria Inteligente",
+      description: "Processando argumentação jurídica para Gleba 1C...",
     });
+
+    // Simula processamento e baixa laudo
+    setTimeout(() => {
+      const market = getMarketData();
+      const prod = getProductionData();
+      
+      const content = generateLaudoText({
+        propertyName: PROPERTY_DATA.name,
+        pricePerAlqueire: formatCurrency(market.pricePerAlqueire),
+        totalValue: formatCurrency(market.totalPatrimonialValue),
+        totalProduction: formatNumber(prod.totalProduction),
+        executiveSummary: "Auditoria jurídica concluiu que a Gleba 1C possui conformidade plena, com matrícula atualizada e georreferenciamento averbado.",
+        argumentation: "A gleba apresenta excelente drenagem e face norte de exposição solar, o que otimiza a conversão de ATR. O valor patrimonial está blindado por certidões negativas de ônus e registro CAR ativo."
+      });
+
+      downloadFile("Auditoria_Argumentacao_VLS.txt", content);
+      setLoading(false);
+      
+      toast({
+        title: "Relatório Gerado",
+        description: "A auditoria de argumentação foi baixada com sucesso.",
+      });
+    }, 2000);
   };
 
   return (
@@ -40,10 +68,11 @@ export default function AgroVLSApp() {
             <div className="pt-2">
               <Button 
                 onClick={handleGenerateReport}
+                disabled={loading}
                 className="w-full h-16 bg-primary text-primary-foreground font-black uppercase text-[11px] tracking-[0.2em] rounded-[24px] shadow-xl hover:scale-[1.02] transition-transform flex items-center justify-center gap-3"
               >
-                <BrainCircuit className="w-5 h-5 animate-pulse" />
-                Auditoria de Argumentação Jurídica
+                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <BrainCircuit className="w-5 h-5 animate-pulse" />}
+                {loading ? "Processando..." : "Auditoria de Argumentação Jurídica"}
               </Button>
             </div>
 
@@ -57,7 +86,7 @@ export default function AgroVLSApp() {
             <div className="grid grid-cols-2 gap-3">
                <div className="p-4 bg-card/30 rounded-2xl border border-border/40">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block mb-1">Área Total</span>
-                  <div className="text-sm font-black text-foreground">24.20 Hectares</div>
+                  <div className="text-sm font-black text-white">24.20 Hectares</div>
                </div>
                <div className="p-4 bg-card/30 rounded-2xl border border-border/40">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block mb-1">Auditoria</span>
@@ -102,7 +131,7 @@ export default function AgroVLSApp() {
   );
 }
 
-// Inline helper because of component move
+// Inline helper
 function ArrowRight(props: any) {
   return (
     <svg

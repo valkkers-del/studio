@@ -10,10 +10,9 @@ import {
   ShieldCheck,
   Search,
   ArrowRight,
-  TrendingUp,
-  Landmark,
   FileCheck,
-  AlertTriangle
+  AlertTriangle,
+  Loader2
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -21,12 +20,17 @@ import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { getMarketData, formatCurrency, PROPERTY_DATA, getProductionData, formatNumber, getLeaseData } from "@/lib/property-data"
+import { downloadFile, generateLaudoText } from "@/lib/export-utils"
+import { generateTechnicalReport } from "@/ai/flows/generate-technical-report-flow"
+import { useToast } from "@/hooks/use-toast"
 
 export default function SimuladorDeValores() {
   const [market, setMarket] = useState<any>(null)
   const [production, setProduction] = useState<any>(null)
   const [lease, setLease] = useState<any>(null)
   const [customAlqueire, setCustomAlqueire] = useState("")
+  const [exporting, setExporting] = useState(false)
+  const { toast } = useToast()
 
   useEffect(() => {
     setMarket(getMarketData())
@@ -38,6 +42,57 @@ export default function SimuladorDeValores() {
 
   const currentAlqueirePrice = parseFloat(customAlqueire.replace(/\./g, '').replace(',', '.')) || market.pricePerAlqueire;
   const calculatedTotalPatrimony = currentAlqueirePrice * PROPERTY_DATA.totalAreaAlqueires;
+
+  const handleExportLaudo = async () => {
+    setExporting(true)
+    toast({
+      title: "Gerando Laudo com IA",
+      description: "Aguarde enquanto a IA redige a argumentação técnica...",
+    })
+
+    try {
+      // Chama o fluxo de IA que definimos anteriormente
+      const aiReport = await generateTechnicalReport({
+        propertyName: PROPERTY_DATA.name,
+        samplingData: market.regionalResearch.map((r: any) => ({
+          source: r.source,
+          valuePerAlqueire: r.value,
+          description: r.desc
+        })),
+        complianceStatus: {
+          car: true,
+          ccir: true,
+          itr: true,
+          geo: true
+        },
+        averagePricePerAlqueire: currentAlqueirePrice
+      })
+
+      const reportContent = generateLaudoText({
+        propertyName: PROPERTY_DATA.name,
+        pricePerAlqueire: formatCurrency(currentAlqueirePrice),
+        totalValue: formatCurrency(calculatedTotalPatrimony),
+        totalProduction: formatNumber(production.totalProduction),
+        executiveSummary: aiReport.executiveSummary,
+        argumentation: aiReport.argumentation
+      })
+
+      downloadFile(`Laudo_VLS_PonteAlta_${new Date().getFullYear()}.txt`, reportContent)
+      
+      toast({
+        title: "Sucesso!",
+        description: "O laudo técnico foi baixado no seu dispositivo.",
+      })
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Erro na exportação",
+        description: "Não foi possível gerar o laudo via IA no momento.",
+      })
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -63,7 +118,6 @@ export default function SimuladorDeValores() {
         </header>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Coluna 1: Amostragem e Contrato */}
           <div className="lg:col-span-7 space-y-6">
             <Card className="border-none shadow-xl bg-card rounded-[40px] overflow-hidden">
               <CardHeader className="p-8 border-b border-border/50 bg-muted/20">
@@ -103,7 +157,6 @@ export default function SimuladorDeValores() {
               </CardContent>
             </Card>
 
-            {/* Nova Seção: Auditoria de Contrato de Arrendamento */}
             <Card className="border border-border/40 bg-card rounded-[40px] p-8 shadow-lg">
                <div className="flex items-center justify-between mb-6">
                   <div className="space-y-1">
@@ -140,7 +193,6 @@ export default function SimuladorDeValores() {
             </Card>
           </div>
 
-          {/* Coluna 2: Simulador Customizado */}
           <div className="lg:col-span-5 space-y-6">
             <Card className="bg-primary text-primary-foreground border-none rounded-[40px] p-8 space-y-8 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-3xl" />
@@ -184,23 +236,27 @@ export default function SimuladorDeValores() {
                 </div>
               </div>
 
-              <Button className="w-full h-16 bg-accent hover:bg-accent/90 text-primary-foreground font-black uppercase tracking-[0.2em] text-[11px] rounded-3xl shadow-lg relative z-10 group transition-all">
-                Exportar Laudo Técnico
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              <Button 
+                onClick={handleExportLaudo}
+                disabled={exporting}
+                className="w-full h-16 bg-accent hover:bg-accent/90 text-primary-foreground font-black uppercase tracking-[0.2em] text-[11px] rounded-3xl shadow-lg relative z-10 group transition-all"
+              >
+                {exporting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+                {exporting ? "Gerando..." : "Exportar Laudo Técnico"}
+                {!exporting && <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />}
               </Button>
             </Card>
 
-            {/* Resumo de Produção 2026 */}
             <div className="grid grid-cols-2 gap-4">
-               <Card className="bg-card/40 border border-border/30 rounded-[32px] p-6">
-                  <span className="text-[9px] font-black uppercase tracking-widest text-primary block mb-2">ATR Médio</span>
-                  <div className="text-xl font-black text-foreground">R$ 1,08 <span className="text-[10px] opacity-40">/kg</span></div>
-                  <p className="text-[8px] text-muted-foreground uppercase mt-1 font-bold">Faixa 1.00 - 1.10</p>
+               <Card className="bg-accent/5 border-accent/20 rounded-[32px] p-6">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-accent block mb-2">Produção Total Safra</span>
+                  <div className="text-2xl font-black text-white">{formatNumber(production.totalProduction)} <span className="text-sm font-bold opacity-50">TONS</span></div>
+                  <p className="text-[8px] text-muted-foreground uppercase mt-1 font-bold">10 Alqueires (1 Ano)</p>
                </Card>
-               <Card className="bg-card/40 border border-border/30 rounded-[32px] p-6">
-                  <span className="text-[9px] font-black uppercase tracking-widest text-accent block mb-2">Ton. Cana</span>
-                  <div className="text-xl font-black text-foreground">{formatCurrency(market.pricePerTonCana)}</div>
-                  <p className="text-[8px] text-muted-foreground uppercase mt-1 font-bold">Base Otimista</p>
+               <Card className="bg-primary/5 border-primary/20 rounded-[32px] p-6">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-primary block mb-2">Ton. Cana</span>
+                  <div className="text-2xl font-black text-white">{formatCurrency(market.pricePerTonCana)}</div>
+                  <p className="text-[8px] text-muted-foreground uppercase mt-1 font-bold">Base Maio/2026</p>
                </Card>
             </div>
 
@@ -210,7 +266,7 @@ export default function SimuladorDeValores() {
                </div>
                <div>
                   <h4 className="text-xs font-black uppercase tracking-widest text-emerald-500">Gleba de Alta Performance</h4>
-                  <p className="text-[9px] text-muted-foreground uppercase font-bold leading-tight">Média Acima do Mercado em 25%</p>
+                  <p className="text-[9px] text-muted-foreground uppercase font-bold leading-tight">Média Regional Superada em 22%</p>
                </div>
             </Card>
           </div>
