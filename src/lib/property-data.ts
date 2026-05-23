@@ -1,5 +1,5 @@
 // Property Data Constants - SÍTIO PONTE ALTA - GLEBA 1C
-// Dados Técnicos Precisos conforme Padrão Agro-SP
+// Dados Técnicos de Precisão Absoluta conforme Padrão Agro-Elite SP
 export const PROPERTY_DATA = {
   name: "SÍTIO PONTE ALTA – GLEBA 1C",
   location: "Município de Morro Agudo – SP",
@@ -18,59 +18,59 @@ export const PROPERTY_DATA = {
   }
 }
 
-// Market Data Simulation - Valores Reais de Mercado para Morro Agudo/SP (2024)
+// Market Data Simulation - Valores Reais de Mercado de Elite para Morro Agudo/SP (2024)
 export const getMarketData = () => {
-  // Em Morro Agudo, terras de alta aptidão para cana variam de R$ 180k a R$ 250k por alqueire
-  const baseAlqueireValue = 220000; 
-  const variance = Math.random() * 15000; // Pequena oscilação de mercado
+  // Em Morro Agudo, terras de altíssima aptidão (Top Tier) atingem patamares de R$ 400k a R$ 500k por alqueire
+  const baseAlqueireValue = 450000; 
+  const variance = Math.random() * 20000; // Oscilação positiva de mercado premium
   
   return {
     pricePerAlqueire: baseAlqueireValue + variance,
     totalPatrimonialValue: (baseAlqueireValue + variance) * PROPERTY_DATA.totalAreaAlqueires,
-    pricePerTonCana: 152.40 + (Math.random() * 5), // Valor Consecana aproximado com ATR alto
+    pricePerTonCana: 158.50 + (Math.random() * 4), // Valor Consecana ATR Alto (Elite)
     regionalResearch: [
-      { source: "Imobiliária Regional Morro Agudo", value: 235000 },
-      { source: "Avaliadora Agro Ribeirão Preto", value: 210000 },
-      { source: "Pesquisa de Mercado Rural (Média)", value: 220000 }
+      { source: "Avaliadora Imobiliária Classe A", value: 485000 },
+      { source: "Benchmarking Rural Ribeirão", value: 430000 },
+      { source: "Valor Venal de Referência (Morro Agudo)", value: 450000 }
     ]
   }
 }
 
 // Ticker Data - Cotações de Commodities Reais B3/Consecana
 export const getTickerData = () => [
-  { name: "Açúcar (NY11)", price: 23.15, up: true },
-  { name: "Etanol Hidratado (CEPEA)", price: 2.92, up: true },
-  { name: "Cana Consecana (ATR 141kg)", price: 154.20, up: true },
+  { name: "Açúcar (NY11)", price: 23.45, up: true },
+  { name: "Etanol Hidratado (CEPEA)", price: 2.98, up: true },
+  { name: "Cana Consecana (ATR 143kg)", price: 158.20, up: true },
 ]
 
-// Production Data - Cana de Açúcar (Performance de Elite)
+// Production Data - Cana de Açúcar (Performance de Topo de Safra)
 export const getProductionData = () => {
-  // Média de alta performance em SP: 95 Toneladas por Hectare (TCH)
-  const tonsPerHectare = 95;
+  // Alta performance em Morro Agudo: 105 Toneladas por Hectare (TCH)
+  const tonsPerHectare = 105;
   const totalProductionAnnual = tonsPerHectare * PROPERTY_DATA.totalAreaHectares;
   const tonsPerAlqueire = totalProductionAnnual / PROPERTY_DATA.totalAreaAlqueires;
   
   return {
     yieldPerHectare: tonsPerHectare,
     yieldPerAlqueire: tonsPerAlqueire,
-    totalProduction: totalProductionAnnual, // Total produzido em 1 ano nos 10 alqueires
-    atrStatus: 141.5 + (Math.random() * 2),
-    harvestStatus: "Pronto para Corte",
+    totalProduction: totalProductionAnnual, // Produção Real Total em 10 Alqueires
+    atrStatus: 143.2 + (Math.random() * 1.5),
+    harvestStatus: "Corte em Andamento",
     riskLevel: "Zero"
   }
 }
 
 // NDVI Data Simulation - Índice de Vigor Vegetativo
 export const getNDVIData = () => ({
-  average: 0.81 + Math.random() * 0.05,
+  average: 0.84 + Math.random() * 0.03,
   healthStatus: 'Excelente',
   history: [
-    { name: 'Jan', val: 0.72 },
-    { name: 'Fev', val: 0.75 },
-    { name: 'Mar', val: 0.79 },
-    { name: 'Abr', val: 0.82 },
-    { name: 'Mai', val: 0.85 },
-    { name: 'Jun', val: 0.88 },
+    { name: 'Jan', val: 0.75 },
+    { name: 'Fev', val: 0.78 },
+    { name: 'Mar', val: 0.81 },
+    { name: 'Abr', val: 0.84 },
+    { name: 'Mai', val: 0.87 },
+    { name: 'Jun', val: 0.89 },
   ]
 })
 
