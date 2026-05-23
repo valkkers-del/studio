@@ -1,8 +1,9 @@
+
 "use client";
 
-import { TrendingUp, Droplets, Layout, Scale, Calculator, ShieldCheck, Zap } from "lucide-react";
+import { Scale, Zap, Calculator, ShieldCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { getProductionData, formatNumber, formatCurrency, getMarketData } from "@/lib/property-data";
+import { getProductionData, formatNumber, getMarketData, PROPERTY_DATA } from "@/lib/property-data";
 import { useEffect, useState } from "react";
 
 export function KPISection() {
@@ -17,10 +18,38 @@ export function KPISection() {
   if (!data || !market) return null;
 
   const kpis = [
-    { label: "Tons / Alqueire", value: formatNumber(data.yieldPerAlqueire), unit: "t/safra", icon: Scale, color: "text-accent" },
-    { label: "Produção Total (Ano)", value: formatNumber(data.totalProduction), unit: "tons", icon: Zap, color: "text-primary" },
-    { label: "Valor / Alqueire", value: formatNumber(market.pricePerAlqueire / 1000), unit: "k R$", icon: Calculator, color: "text-accent" },
-    { label: "Risco de Patrimônio", value: "ZERO", unit: "blindado", icon: ShieldCheck, color: "text-emerald-500" },
+    { 
+      label: "Tons / Alqueire", 
+      value: formatNumber(data.yieldPerAlqueire), 
+      unit: "t/safra", 
+      icon: Scale, 
+      color: "text-accent",
+      sub: "Base: Excelente" 
+    },
+    { 
+      label: "Safra Total (Gleba)", 
+      value: formatNumber(data.totalProduction), 
+      unit: "tons", 
+      icon: Zap, 
+      color: "text-primary",
+      sub: "Em 8 Alq Produtivos" 
+    },
+    { 
+      label: "Valor / Alqueire", 
+      value: formatNumber(market.pricePerAlqueire / 1000), 
+      unit: "k R$", 
+      icon: Calculator, 
+      color: "text-accent",
+      sub: "Referência 2026" 
+    },
+    { 
+      label: "Risco Patrimonial", 
+      value: "ZERO", 
+      unit: "blindado", 
+      icon: ShieldCheck, 
+      color: "text-emerald-500",
+      sub: "Jurídico Ok" 
+    },
   ];
 
   return (
@@ -36,6 +65,7 @@ export function KPISection() {
               <span className="text-xl font-black font-mono tracking-tighter text-foreground uppercase">{kpi.value}</span>
               <span className="text-[9px] font-bold text-muted-foreground uppercase">{kpi.unit}</span>
             </div>
+            <p className="text-[7px] font-black uppercase text-muted-foreground/50 tracking-tighter mt-1">{kpi.sub}</p>
           </CardContent>
         </Card>
       ))}

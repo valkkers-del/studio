@@ -1,10 +1,13 @@
 // Property Data Constants - SÍTIO PONTE ALTA - GLEBA 1C
-// Dados Técnicos de Precisão Absoluta conforme Padrão Agro-Elite SP
+// Atualização Técnica: MAIO/2026 - Padrão Morro Agudo/SP
+
 export const PROPERTY_DATA = {
   name: "SÍTIO PONTE ALTA – GLEBA 1C",
   location: "Município de Morro Agudo – SP",
   totalAreaHectares: 24.2042,
   totalAreaAlqueires: 10, // 1 Alqueire Paulista = 2.4204 ha
+  productiveAreaAlqueires: 8, // Área descontando APP/Reserva/Estradas
+  productiveAreaHectares: 8 * 2.4204,
   carRegistry: "SP-3531902-979F.2A2F.5F94.4D89.B25C.5DE0.04EC.2BEB",
   matriculaNumber: "5633",
   cartorio: "Cartório de Morro Agudo/SP",
@@ -18,59 +21,77 @@ export const PROPERTY_DATA = {
   }
 }
 
-// Market Data Simulation - Valores Reais de Mercado de Elite para Morro Agudo/SP (2024)
+// Market Data Simulation - Referências Oficiais MAIO/2026
 export const getMarketData = () => {
-  // Em Morro Agudo, terras de altíssima aptidão (Top Tier) atingem patamares de R$ 400k a R$ 500k por alqueire
+  // Referências de Valor da Terra (R$ por Alqueire)
+  // Mín: 300k | Méd: 375k | Máx: 450k
   const baseAlqueireValue = 450000; 
-  const variance = Math.random() * 20000; // Oscilação positiva de mercado premium
   
   return {
-    pricePerAlqueire: baseAlqueireValue + variance,
-    totalPatrimonialValue: (baseAlqueireValue + variance) * PROPERTY_DATA.totalAreaAlqueires,
-    pricePerTonCana: 158.50 + (Math.random() * 4), // Valor Consecana ATR Alto (Elite)
+    pricePerAlqueire: baseAlqueireValue,
+    totalPatrimonialValue: baseAlqueireValue * PROPERTY_DATA.totalAreaAlqueires,
+    pricePerTonCana: 155.00, // Preço Médio Estimado
+    atrReference: 1.08, // R$/kg ATR
     regionalResearch: [
-      { source: "Avaliadora Imobiliária Classe A", value: 485000 },
-      { source: "Benchmarking Rural Ribeirão", value: 430000 },
-      { source: "Valor Venal de Referência (Morro Agudo)", value: 450000 }
+      { source: "Referência Máxima Mercado", value: 450000, desc: "Terras de Alta Aptidão" },
+      { source: "Média Regional Morro Agudo", value: 375000, desc: "Média 2026" },
+      { source: "Referência Mínima Conservadora", value: 300000, desc: "Base Avaliação" }
     ]
   }
 }
 
-// Ticker Data - Cotações de Commodities Reais B3/Consecana
-export const getTickerData = () => [
-  { name: "Açúcar (NY11)", price: 23.45, up: true },
-  { name: "Etanol Hidratado (CEPEA)", price: 2.98, up: true },
-  { name: "Cana Consecana (ATR 143kg)", price: 158.20, up: true },
-]
-
-// Production Data - Cana de Açúcar (Performance de Topo de Safra)
-export const getProductionData = () => {
-  // Alta performance em Morro Agudo: 105 Toneladas por Hectare (TCH)
-  const tonsPerHectare = 105;
-  const totalProductionAnnual = tonsPerHectare * PROPERTY_DATA.totalAreaHectares;
-  const tonsPerAlqueire = totalProductionAnnual / PROPERTY_DATA.totalAreaAlqueires;
+// Arrendamento Data
+export const getLeaseData = () => {
+  const annualRevenue = 80000;
+  const revenuePerAlqueire = annualRevenue / PROPERTY_DATA.productiveAreaAlqueires;
   
+  let classification = "Abaixo do Mercado";
+  if (revenuePerAlqueire >= 7000 && revenuePerAlqueire <= 10000) classification = "Dentro da Média";
+  if (revenuePerAlqueire > 10000) classification = "Acima da Média";
+
   return {
-    yieldPerHectare: tonsPerHectare,
-    yieldPerAlqueire: tonsPerAlqueire,
-    totalProduction: totalProductionAnnual, // Produção Real Total em 10 Alqueires
-    atrStatus: 143.2 + (Math.random() * 1.5),
-    harvestStatus: "Corte em Andamento",
-    riskLevel: "Zero"
+    annualRevenue,
+    revenuePerAlqueire,
+    classification,
+    marketLow: 6050,
+    marketMed: 8470,
+    marketHigh: 12100
   }
 }
 
-// NDVI Data Simulation - Índice de Vigor Vegetativo
+// Ticker Data - Cotações Reais B3/Consecana
+export const getTickerData = () => [
+  { name: "ATR Ref. (kg)", price: 1.08, up: true },
+  { name: "Cana Méd. (Ton)", price: 155.00, up: true },
+  { name: "Arrend. Alq (Méd)", price: 8470.00, up: false },
+]
+
+// Production Data - Baseado em Área Produtiva (8 Alqueires)
+export const getProductionData = () => {
+  // Produtividade: 75 (Cons) | 83 (Méd) | 100 (Exc) t/ha
+  const yieldPerHectare = 83; // Média
+  const totalProductionAnnual = yieldPerHectare * PROPERTY_DATA.productiveAreaHectares;
+  const tonsPerAlqueire = totalProductionAnnual / PROPERTY_DATA.productiveAreaAlqueires;
+  
+  return {
+    yieldPerHectare,
+    yieldPerAlqueire: tonsPerAlqueire, // ~201 t/alq
+    totalProduction: totalProductionAnnual, 
+    harvestStatus: "Monitoramento Ativo",
+    riskLevel: "Baixo"
+  }
+}
+
+// NDVI Data Simulation
 export const getNDVIData = () => ({
-  average: 0.84 + Math.random() * 0.03,
-  healthStatus: 'Excelente',
+  average: 0.82,
+  healthStatus: 'Vigoroso',
   history: [
-    { name: 'Jan', val: 0.75 },
-    { name: 'Fev', val: 0.78 },
+    { name: 'Jan', val: 0.78 },
+    { name: 'Fev', val: 0.79 },
     { name: 'Mar', val: 0.81 },
-    { name: 'Abr', val: 0.84 },
-    { name: 'Mai', val: 0.87 },
-    { name: 'Jun', val: 0.89 },
+    { name: 'Abr', val: 0.82 },
+    { name: 'Mai', val: 0.83 },
   ]
 })
 
