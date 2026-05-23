@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -52,11 +51,11 @@ export default function AgroVLSApp() {
           </div>
         )}
 
-        {activeTab === 'settings' && (
+        {activeTab === 'settings' && (activeTab === 'settings' && (
           <div className="space-y-4 animate-in fade-in duration-300">
             <SettingsPanel />
           </div>
-        )}
+        ))}
       </main>
 
       <OfficialFooter />
