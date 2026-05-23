@@ -1,3 +1,4 @@
+
 // Property Data Constants
 export const PROPERTY_DATA = {
   name: "SÍTIO PONTE ALTA – GLEBA 1C",

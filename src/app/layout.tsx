@@ -1,6 +1,7 @@
 
 import type { Metadata, Viewport } from 'next';
-import { Cinzel, Geist } from 'next/font/google';
+import { Cinzel, Geist, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -13,6 +14,11 @@ const cinzel = Cinzel({
   subsets: ["latin"],
   variable: '--font-cinzel',
   weight: ['400', '500', '600', '700']
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: '--font-jetbrains'
 });
 
 export const metadata: Metadata = {
@@ -35,9 +41,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`${geist.variable} ${cinzel.variable} font-sans antialiased bg-background text-foreground`}>
+      <body className={`${geist.variable} ${cinzel.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground`}>
         {children}
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
