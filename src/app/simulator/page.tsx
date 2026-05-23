@@ -83,7 +83,7 @@ export default function SimuladorDeValores() {
                         {formatCurrency(market.pricePerAlqueire)}
                       </TableCell>
                     </TableRow>
-                  </Body>
+                  </TableBody>
                 </Table>
               </CardContent>
             </Card>
@@ -147,8 +147,8 @@ export default function SimuladorDeValores() {
             </Card>
 
             <Card className="bg-card/50 border-border/40 rounded-[32px] p-6 flex items-center gap-4">
-               <div className="w-12 h-12 rounded-2xl bg-emerald/10 flex items-center justify-center">
-                  <ShieldCheck className="w-6 h-6 text-emerald" />
+               <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
+                  <ShieldCheck className="w-6 h-6 text-emerald-500" />
                </div>
                <div>
                   <h4 className="text-xs font-black uppercase tracking-widest text-foreground">Conformidade Ativa</h4>
