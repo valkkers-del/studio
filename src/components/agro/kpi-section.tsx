@@ -1,24 +1,26 @@
 "use client";
 
-import { TrendingUp, Droplets, Layout, Scale, Calculator, ShieldCheck } from "lucide-react";
+import { TrendingUp, Droplets, Layout, Scale, Calculator, ShieldCheck, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { getProductionData, formatNumber } from "@/lib/property-data";
+import { getProductionData, formatNumber, formatCurrency, getMarketData } from "@/lib/property-data";
 import { useEffect, useState } from "react";
 
 export function KPISection() {
   const [data, setData] = useState<any>(null);
+  const [market, setMarket] = useState<any>(null);
 
   useEffect(() => {
     setData(getProductionData());
+    setMarket(getMarketData());
   }, []);
 
-  if (!data) return null;
+  if (!data || !market) return null;
 
   const kpis = [
-    { label: "Tons / Alqueire", value: formatNumber(data.yieldPerAlqueire), unit: "t/alq", icon: Scale, color: "text-accent" },
-    { label: "Produção Total", value: formatNumber(data.totalProduction), unit: "tons", icon: Calculator, color: "text-primary" },
-    { label: "Cana Entregue", value: "0.0", unit: "tons", icon: TrendingUp, color: "text-muted-foreground" },
-    { label: "Risco Patrimonial", value: data.riskLevel, unit: "", icon: ShieldCheck, color: "text-emerald" },
+    { label: "Tons / Alqueire", value: formatNumber(data.yieldPerAlqueire), unit: "t/safra", icon: Scale, color: "text-accent" },
+    { label: "Produção Total (Ano)", value: formatNumber(data.totalProduction), unit: "tons", icon: Zap, color: "text-primary" },
+    { label: "Valor / Alqueire", value: formatNumber(market.pricePerAlqueire / 1000), unit: "k R$", icon: Calculator, color: "text-accent" },
+    { label: "Risco de Patrimônio", value: "ZERO", unit: "blindado", icon: ShieldCheck, color: "text-emerald-500" },
   ];
 
   return (
@@ -31,8 +33,8 @@ export function KPISection() {
               <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">{kpi.label}</span>
             </div>
             <div className="flex items-baseline gap-1 mt-2">
-              <span className="text-xl font-black font-mono tracking-tighter text-foreground">{kpi.value}</span>
-              <span className="text-[9px] font-bold text-muted-foreground">{kpi.unit}</span>
+              <span className="text-xl font-black font-mono tracking-tighter text-foreground uppercase">{kpi.value}</span>
+              <span className="text-[9px] font-bold text-muted-foreground uppercase">{kpi.unit}</span>
             </div>
           </CardContent>
         </Card>
