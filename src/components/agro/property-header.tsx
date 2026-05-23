@@ -1,8 +1,8 @@
-
 "use client";
 
 import { Leaf, ShieldCheck, User } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { PROPERTY_DATA } from "@/lib/property-data";
 
 export function PropertyHeader() {
   return (
@@ -13,16 +13,16 @@ export function PropertyHeader() {
             <Leaf className="text-primary-foreground w-6 h-6" />
           </div>
           <div>
-            <h1 className="font-serif text-lg font-bold tracking-tight text-primary">AgroVLS</h1>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Premium Intelligence</p>
+            <h1 className="font-serif text-sm font-bold tracking-tight text-primary leading-tight">
+              {PROPERTY_DATA.name}
+            </h1>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+              {PROPERTY_DATA.location}
+            </p>
           </div>
         </div>
         
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex flex-col items-end">
-            <span className="text-xs font-bold text-foreground">Valquiria Lemes</span>
-            <span className="text-[9px] uppercase tracking-tighter text-accent font-black">Audit Mode Active</span>
-          </div>
           <Avatar className="w-10 h-10 border-2 border-primary/20">
             <AvatarImage src="https://picsum.photos/seed/val/100/100" />
             <AvatarFallback><User /></AvatarFallback>

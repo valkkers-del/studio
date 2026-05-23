@@ -1,15 +1,16 @@
-
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { getMarketData, formatCurrency } from "@/lib/property-data";
+import { useEffect, useState } from "react";
 
 export function MarketTicker() {
-  const commodities = [
-    { name: "Cana-de-Açúcar", price: "148.50", change: "+1.2%", up: true },
-    { name: "Boi Gordo", price: "245.20", change: "-0.4%", up: false },
-    { name: "Milho (Saca)", price: "62.30", change: "+0.8%", up: true },
-  ];
+  const [commodities, setCommodities] = useState<any[]>([]);
+
+  useEffect(() => {
+    setCommodities(getMarketData());
+  }, []);
 
   return (
     <section className="space-y-2">
@@ -23,10 +24,10 @@ export function MarketTicker() {
                 <p className="text-[10px] text-muted-foreground uppercase font-black">B3 / BM&F</p>
               </div>
               <div className="flex items-center gap-4">
-                <span className="font-mono text-sm font-black text-foreground">R$ {item.price}</span>
+                <span className="font-mono text-sm font-black text-foreground">{formatCurrency(item.price)}</span>
                 <div className={`flex items-center gap-1 text-[10px] font-bold ${item.up ? 'text-accent' : 'text-destructive'}`}>
                   {item.up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                  {item.change}
+                  {item.up ? '+1.2%' : '-0.4%'}
                 </div>
               </div>
             </CardContent>
