@@ -3,13 +3,13 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Search, History } from "lucide-react";
+import { CheckCircle2, History } from "lucide-react";
 
 export function EnvironmentalAlert() {
   const status = [
     { label: "CAR", status: "Regularizado", date: "Certificado Ativo" },
     { label: "CCIR", status: "Regularizado", date: "Anuidade Paga" },
-    { label: "ITR", status: "Em Análise", date: "Exercício 2024" },
+    { label: "ITR", status: "Regularizado", date: "Exercício Quitado" },
     { label: "GEO", status: "Regularizado", date: "Averbado" },
   ];
 
@@ -19,19 +19,15 @@ export function EnvironmentalAlert() {
         <Card key={i} className="border-border/40 bg-card/30 hover:bg-card/50 transition-all rounded-2xl group">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className={`p-2 rounded-xl ${item.status === 'Regularizado' ? 'bg-accent/10' : 'bg-primary/10'}`}>
-                <CheckCircle2 className={`w-4 h-4 ${item.status === 'Regularizado' ? 'text-accent' : 'text-primary'}`} />
+              <div className="p-2 rounded-xl bg-accent/10">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
               </div>
               <div>
                 <p className="text-xs font-black text-foreground uppercase tracking-widest">{item.label}</p>
                 <p className="text-[9px] text-muted-foreground uppercase font-bold">{item.date}</p>
               </div>
             </div>
-            <Badge className={`text-[9px] font-black uppercase tracking-tighter ${
-              item.status === 'Regularizado' 
-                ? 'bg-accent/10 text-accent border-accent/20' 
-                : 'bg-primary/10 text-primary border-primary/20'
-            }`}>
+            <Badge className="text-[9px] font-black uppercase tracking-tighter bg-accent/10 text-accent border-accent/20">
               {item.status}
             </Badge>
           </CardContent>

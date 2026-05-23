@@ -17,11 +17,11 @@ import {
 } from "@/components/ui/table"
 
 const certificatesData = [
-  { id: 1, property: "Fazenda Sol Poente", car: "Ativo", ccir: "Ativo", itr: "Pendente", lastAudit: "12/09/2023" },
-  { id: 2, property: "Recanto da Serra", car: "Ativo", ccir: "Ativo", itr: "Ativo", lastAudit: "05/10/2023" },
-  { id: 3, property: "Pampa Verde", car: "Pendente", ccir: "Ativo", itr: "Ativo", lastAudit: "28/08/2023" },
-  { id: 4, property: "Vale Dourado", car: "Ativo", ccir: "Vencido", itr: "Ativo", lastAudit: "01/10/2023" },
-  { id: 5, property: "Estrela do Norte", car: "Ativo", ccir: "Ativo", itr: "Ativo", lastAudit: "15/09/2023" },
+  { id: 1, property: "Sítio Ponte Alta (Gleba 1C)", car: "Ativo", ccir: "Ativo", itr: "Ativo", lastAudit: "Maio/2026" },
+  { id: 2, property: "Fazenda Sol Poente", car: "Ativo", ccir: "Ativo", itr: "Ativo", lastAudit: "12/09/2023" },
+  { id: 3, property: "Recanto da Serra", car: "Ativo", ccir: "Ativo", itr: "Ativo", lastAudit: "05/10/2023" },
+  { id: 4, property: "Pampa Verde", car: "Pendente", ccir: "Ativo", itr: "Ativo", lastAudit: "28/08/2023" },
+  { id: 5, property: "Vale Dourado", car: "Ativo", ccir: "Vencido", itr: "Ativo", lastAudit: "01/10/2023" },
 ]
 
 export default function CompliancePage() {
@@ -69,9 +69,9 @@ export default function CompliancePage() {
             <CardTitle className="text-sm font-medium">Regularidade CAR</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">18 / 20</div>
+            <div className="text-2xl font-bold">19 / 20</div>
             <p className="text-xs text-muted-foreground mt-1">
-              90% das propriedades regulares
+              95% das propriedades regulares
             </p>
           </CardContent>
         </Card>
@@ -91,9 +91,9 @@ export default function CompliancePage() {
             <CardTitle className="text-sm font-medium">Regularidade ITR</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">16 / 20</div>
-            <p className="text-xs text-muted-foreground mt-1 text-destructive font-medium">
-              Atenção necessária em 4 ativos
+            <div className="text-2xl font-bold">20 / 20</div>
+            <p className="text-xs text-emerald-500 font-medium mt-1">
+              100% dos ativos em conformidade
             </p>
           </CardContent>
         </Card>
@@ -132,7 +132,7 @@ export default function CompliancePage() {
             </TableHeader>
             <TableBody>
               {filteredData.map((item) => (
-                <TableRow key={item.id}>
+                <TableRow key={item.id} className={item.property.includes("Ponte Alta") ? "bg-primary/5" : ""}>
                   <TableCell className="font-medium">{item.property}</TableCell>
                   <TableCell>{getStatusBadge(item.car)}</TableCell>
                   <TableCell>{getStatusBadge(item.ccir)}</TableCell>
