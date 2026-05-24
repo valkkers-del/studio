@@ -1,17 +1,32 @@
-
 "use client";
 
 /**
- * Utilitário para geração e download de documentos técnicos.
+ * Utilitário robusto para geração e download de documentos técnicos em dispositivos móveis.
  */
 export const downloadFile = (filename: string, content: string) => {
-  const element = document.createElement("a");
-  const file = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  element.href = URL.createObjectURL(file);
-  element.download = filename;
-  document.body.appendChild(element);
-  element.click();
-  document.body.removeChild(element);
+  try {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    
+    link.href = url;
+    link.setAttribute("download", filename);
+    
+    // Essencial para navegadores mobile
+    document.body.appendChild(link);
+    link.click();
+    
+    // Cleanup
+    setTimeout(() => {
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    }, 100);
+    
+    return true;
+  } catch (error) {
+    console.error("Erro ao baixar arquivo:", error);
+    return false;
+  }
 };
 
 export const generateLaudoText = (data: any) => {
@@ -36,7 +51,7 @@ ${data.executiveSummary || 'Auditado para fins de governança familiar.'}
 - PATRIMÔNIO TOTAL DA TERRA: ${data.totalValue}
 
 3. MÉTRICAS DE PRODUÇÃO:
-- TCH Médio: 100 t/ha
+- Produtividade (TCH): 105 t/ha
 - Produção Estimada: ${data.totalProduction} Toneladas/Ano
 - ATR Referência: R$ 1,08/kg
 
@@ -44,7 +59,7 @@ ${data.executiveSummary || 'Auditado para fins de governança familiar.'}
 ${data.argumentation || 'Propriedade situada em cinturão de alta produtividade, com solo de alta capacidade de retenção de nutrientes e logística privilegiada para escoamento em usinas de elite da região.'}
 
 5. CONCLUSÃO:
-A propriedade apresenta conformidade jurídica total (CAR/CCIR/ITR ativos) e valorização compatível com o topo do mercado regional de Morro Agudo.
+A propriedade apresenta conformidade jurídica total (CAR/CCIR/ITR quitados e ativos) e valorização compatível com o topo do mercado regional de Morro Agudo.
 
 --------------------------------------------------
 Assinado Digitalmente por: VLS Systems Intelligence

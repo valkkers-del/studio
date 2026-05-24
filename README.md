@@ -2,33 +2,32 @@
 
 Sistema de monitoramento e governança de elite para ativos agrícolas, focado na região de Morro Agudo/SP. 
 
-## 🚀 Como Hospedar Grátis (Passo a Passo para S23)
+## 🚀 Como baixar e hospedar pelo seu S23
 
-Como você está no seu Samsung S23, siga estas etapas para colocar seu app no ar para sempre:
+Como você está no smartphone, siga estas etapas exatas para levar seu app para o GitHub:
 
-### 1. Preparar o Código
-1. No painel do **Firebase Studio**, procure o botão de **Download (Ícone de Nuvem ou Seta)** para baixar o projeto completo como um arquivo `.zip`.
+### 1. Baixar o Código do Studio
+1. Olhe para o **topo da tela do Firebase Studio** (no seu navegador).
+2. Procure o ícone de **Nuvem com uma Seta para Baixo** ou o botão **"Download Project"**.
+3. O Studio vai gerar um arquivo `.zip` com todo o seu código. Salve na pasta de "Downloads" do seu S23.
 
-### 2. No GitHub (Pelo Navegador do Celular)
-1. Acesse [github.com](https://github.com) e faça login.
-2. Clique no ícone **"+"** e selecione **"New repository"**.
-3. Dê um nome como `vls-systems` e clique em **"Create repository"**.
-4. Na tela seguinte, procure o link **"uploading an existing file"**.
-5. Extraia o ZIP que você baixou e selecione todos os arquivos (exceto a pasta `node_modules` se ela existir) para fazer o upload.
+### 2. No GitHub (Pelo Navegador do S23)
+1. Acesse [github.com](https://github.com) e entre na sua conta.
+2. Clique no ícone **"+"** > **"New repository"**.
+3. Nomeie como `vls-systems` e clique em **"Create repository"**.
+4. Na página que abrir, clique no link **"uploading an existing file"**.
+5. No seu celular, selecione os arquivos que você extraiu do ZIP (não precisa subir a pasta `node_modules`).
 6. Clique em **"Commit changes"**.
 
-### 3. Na Vercel (Hospedagem Automática)
-1. Acesse [vercel.com](https://vercel.com) e conecte sua conta do GitHub.
-2. Clique em **"Add New"** > **"Project"**.
-3. Selecione o repositório `vls-systems`.
-4. Clique em **"Deploy"**.
-5. **Pronto!** Em 1 minuto você terá um link público (ex: `vls-systems.vercel.app`).
+### 3. Hospedagem Grátis (Vercel)
+1. Acesse [vercel.com](https://vercel.com) e conecte seu GitHub.
+2. Importe o repositório `vls-systems`.
+3. Clique em **"Deploy"**. Em instantes seu link estará pronto.
 
 ## 📱 Instalação no S23
-1. Abra o seu novo link no Chrome do S23.
+1. Abra o link gerado pela Vercel no Chrome do S23.
 2. Toque nos **três pontinhos** do navegador.
-3. Selecione **"Instalar Aplicativo"** ou **"Adicionar à Tela Inicial"**.
-4. O app funcionará em tela cheia, como um sistema nativo de luxo.
+3. Selecione **"Instalar Aplicativo"**. O ícone dourado aparecerá na sua tela inicial.
 
 ---
 **Desenvolvido por Valquiria Lemes**  
