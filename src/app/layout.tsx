@@ -22,8 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'AgroVLS | Monitoramento Agrícola & Inteligência Patrimonial',
-  description: 'Sistema premium de monitoramento agrícola em tempo real.',
+  title: 'VLS Systems | Auditoria & Inteligência',
+  description: 'Sistema premium de governança patrimonial para ativos agrícolas.',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'VLS Systems',
+  },
 };
 
 export const viewport: Viewport = {
@@ -32,6 +38,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
