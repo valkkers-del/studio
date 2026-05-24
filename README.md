@@ -1,41 +1,35 @@
-# VLS Systems - Auditoria & Inteligência Patrimonial
+# VLS Systems - Auditoria & Inteligência Patrimonial (Sítio Ponte Alta)
 
-Sistema de monitoramento e governança para ativos agrícolas de elite, focado na região de Morro Agudo/SP. Desenvolvido para o **Sítio Ponte Alta – Gleba 1C**.
+Sistema de monitoramento e governança de elite para ativos agrícolas, focado na região de Morro Agudo/SP. 
 
-## 🚀 Como rodar grátis (Deploy)
+## 🚀 Como Hospedar Grátis (Passo a Passo para S23)
 
-Para ter o seu link público e rodar o app no seu smartphone (S23) de forma gratuita e profissional, siga estes passos:
+Como você está no seu Samsung S23, siga estas etapas para colocar seu app no ar para sempre:
 
-### 1. No GitHub
-1. Crie um novo repositório no seu GitHub (ex: `vls-systems`).
-2. Suba os arquivos deste projeto para lá.
+### 1. Preparar o Código
+1. No painel do **Firebase Studio**, procure o botão de **Download (Ícone de Nuvem ou Seta)** para baixar o projeto completo como um arquivo `.zip`.
 
-### 2. Na Vercel (Recomendado para Next.js)
-1. Acesse [vercel.com](https://vercel.com) e faça login com seu GitHub.
+### 2. No GitHub (Pelo Navegador do Celular)
+1. Acesse [github.com](https://github.com) e faça login.
+2. Clique no ícone **"+"** e selecione **"New repository"**.
+3. Dê um nome como `vls-systems` e clique em **"Create repository"**.
+4. Na tela seguinte, procure o link **"uploading an existing file"**.
+5. Extraia o ZIP que você baixou e selecione todos os arquivos (exceto a pasta `node_modules` se ela existir) para fazer o upload.
+6. Clique em **"Commit changes"**.
+
+### 3. Na Vercel (Hospedagem Automática)
+1. Acesse [vercel.com](https://vercel.com) e conecte sua conta do GitHub.
 2. Clique em **"Add New"** > **"Project"**.
-3. Importe o repositório `vls-systems`.
+3. Selecione o repositório `vls-systems`.
 4. Clique em **"Deploy"**.
-5. **Pronto!** Você receberá um link `.vercel.app` gratuito e com SSL (seguro).
+5. **Pronto!** Em 1 minuto você terá um link público (ex: `vls-systems.vercel.app`).
 
-### 3. No seu Samsung S23
-1. Abra o link gerado no Chrome.
-2. Toque nos três pontos (menu) e selecione **"Adicionar à tela inicial"**.
-3. O app funcionará como um aplicativo nativo, sem as barras do navegador.
-
-## 🛠️ Tecnologias
-- **Next.js 15** (App Router)
-- **Tailwind CSS v4** (OKLCH Colors)
-- **Genkit** (IA para Laudos Técnicos)
-- **Lucide Icons** (Visual Agro-Premium)
-- **ShadCN UI** (Componentes de Elite)
-
-## 📋 Funcionalidades
-- [x] Dashboard de KPIs de produtividade.
-- [x] Monitoramento via Satélite/Drone com Georreferenciamento.
-- [x] Calculadora Patrimonial de Precisão (Maio/2026).
-- [x] Auditoria Automática de CAR, CCIR e ITR.
-- [x] Geração de Laudo Técnico com IA.
+## 📱 Instalação no S23
+1. Abra o seu novo link no Chrome do S23.
+2. Toque nos **três pontinhos** do navegador.
+3. Selecione **"Instalar Aplicativo"** ou **"Adicionar à Tela Inicial"**.
+4. O app funcionará em tela cheia, como um sistema nativo de luxo.
 
 ---
 **Desenvolvido por Valquiria Lemes**  
-*Proteção e Transparência Patrimonial.*
+*Proteção, Transparência e Inteligência em Morro Agudo.*
