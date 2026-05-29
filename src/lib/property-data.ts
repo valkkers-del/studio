@@ -1,13 +1,14 @@
+
 // Property Data Constants - SÍTIO PONTE ALTA - GLEBA 1C
-// Atualização Técnica: MAIO/2026 - Padrão Morro Agudo/SP
+// Atualização Técnica Rigorosa: MAIO/2026 - Padrão Morro Agudo/SP
 
 export const PROPERTY_DATA = {
   name: "SÍTIO PONTE ALTA – GLEBA 1C",
-  location: "Município de Morro Agudo – SP",
+  location: "Morro Agudo – SP",
   totalAreaHectares: 24.2042,
   totalAreaAlqueires: 10, // 1 Alqueire Paulista = 2.4204 ha
-  productiveAreaAlqueires: 8, // Área descontando APP/Reserva/Estradas
-  productiveAreaHectares: 8 * 2.4204,
+  productiveAreaAlqueires: 8, // Área plantável efetiva
+  productiveAreaHectares: 8 * 2.4204, // ~19.36 ha
   carRegistry: "SP-3531902-979F.2A2F.5F94.4D89.B25C.5DE0.04EC.2BEB",
   matriculaNumber: "5633",
   cartorio: "Cartório de Morro Agudo/SP",
@@ -23,8 +24,7 @@ export const PROPERTY_DATA = {
 
 // Market Data Simulation - Referências Oficiais MAIO/2026
 export const getMarketData = () => {
-  // Referências de Valor da Terra (R$ por Alqueire)
-  // Mín: 300k | Méd: 375k | Máx: 450k
+  // Conforme tabela: Máximo R$ 450.000 por alqueire para terras de elite
   const baseAlqueireValue = 450000; 
   
   return {
@@ -33,21 +33,21 @@ export const getMarketData = () => {
     pricePerTonCana: 155.00, // Preço Médio Estimado
     atrReference: 1.08, // R$/kg ATR
     regionalResearch: [
-      { source: "Referência Máxima Mercado", value: 450000, desc: "Terras de Alta Aptidão" },
-      { source: "Média Regional Morro Agudo", value: 375000, desc: "Média 2026" },
-      { source: "Referência Mínima Conservadora", value: 300000, desc: "Base Avaliação" }
+      { source: "Elite Morro Agudo (Amostragem)", value: 450000, desc: "Terras Roxas de Alta Performance" },
+      { source: "Média Regional Consecana", value: 375000, desc: "Referência Maio/2026" },
+      { source: "Mínimo Agrícola Conservador", value: 300000, desc: "Base para Inventário" }
     ]
   }
 }
 
-// Arrendamento Data
+// Arrendamento Data - Baseado em Receita Real de R$ 80.000/ano em 8 Alq
 export const getLeaseData = () => {
   const annualRevenue = 80000;
   const revenuePerAlqueire = annualRevenue / PROPERTY_DATA.productiveAreaAlqueires;
   
   let classification = "Abaixo do Mercado";
   if (revenuePerAlqueire >= 7000 && revenuePerAlqueire <= 10000) classification = "Dentro da Média";
-  if (revenuePerAlqueire > 10000) classification = "Acima da Média";
+  if (revenuePerAlqueire > 10000) classification = "Acima da Média / Alta";
 
   return {
     annualRevenue,
@@ -61,24 +61,24 @@ export const getLeaseData = () => {
 
 // Ticker Data - Cotações Reais B3/Consecana
 export const getTickerData = () => [
-  { name: "ATR Ref. (kg)", price: 1.08, up: true },
-  { name: "Cana Méd. (Ton)", price: 155.00, up: true },
-  { name: "Arrend. Alq (Méd)", price: 8470.00, up: false },
+  { name: "ATR Consecana (kg)", price: 1.08, up: true },
+  { name: "Cana-de-Açúcar (Ton)", price: 155.00, up: true },
+  { name: "Etanol Hidratado (m³)", price: 2450.00, up: false },
 ]
 
-// Production Data - Baseado em Área Produtiva (8 Alqueires)
+// Production Data - Baseado em Área Produtiva (8 Alqueires) nível EXCELENTE
 export const getProductionData = () => {
-  // Produtividade: 75 (Cons) | 83 (Méd) | 100 (Exc) t/ha
-  const yieldPerHectare = 83; // Média
-  const totalProductionAnnual = yieldPerHectare * PROPERTY_DATA.productiveAreaHectares;
-  const tonsPerAlqueire = totalProductionAnnual / PROPERTY_DATA.productiveAreaAlqueires;
+  // Conforme tabela: Excelente = 100 t/ha ou 242 t/alqueire
+  const yieldPerHectare = 100; 
+  const yieldPerAlqueire = 242;
+  const totalProductionAnnual = yieldPerAlqueire * PROPERTY_DATA.productiveAreaAlqueires; // 242 * 8 = 1936
   
   return {
     yieldPerHectare,
-    yieldPerAlqueire: tonsPerAlqueire, // ~201 t/alq
+    yieldPerAlqueire,
     totalProduction: totalProductionAnnual, 
-    harvestStatus: "Monitoramento Ativo",
-    riskLevel: "Baixo"
+    harvestStatus: "Monitoramento Ativo - Elite",
+    riskLevel: "Zero (Patrimônio Blindado)"
   }
 }
 

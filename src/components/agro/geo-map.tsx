@@ -15,11 +15,9 @@ export function GeoMap() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Evita execução no servidor
     if (typeof window === "undefined" || !mapContainerRef.current || mapRef.current) return;
 
     const initMap = async () => {
-      // Importação dinâmica do Leaflet apenas no cliente
       const L = (await import("leaflet")).default;
       await import("leaflet/dist/leaflet.css");
 
@@ -72,11 +70,16 @@ export function GeoMap() {
   }, []);
 
   const handleExportGoogleEarth = () => {
-    const url = `https://earth.google.com/web/@${PROPERTY_DATA.centroidCoords.latDecimal},${PROPERTY_DATA.centroidCoords.lngDecimal},540a,d,35y,0h,0t,0r`;
+    const lat = PROPERTY_DATA.centroidCoords.latDecimal;
+    const lng = PROPERTY_DATA.centroidCoords.lngDecimal;
+    // Link direto para busca de coordenadas no Google Earth Web
+    const url = `https://earth.google.com/web/search/${lat},${lng}`;
+    
     window.open(url, '_blank');
+    
     toast({
       title: "Exportando para Google Earth",
-      description: "Coordenadas enviadas com sucesso.",
+      description: "Abrindo localização real da Gleba 1C no navegador.",
     });
   };
 
@@ -129,7 +132,7 @@ export function GeoMap() {
           <div className="flex gap-16 animate-pulse">
             {[...Array(4)].map((_, i) => (
               <span key={i} className="text-[7px] font-black uppercase tracking-[0.5em] text-blue-100/60 whitespace-nowrap">
-                RIO TOICINHO QUEIMADO — UTM 48°07'30" O
+                UTM 48°07'30" O — GLEBA 1C MONITORADA
               </span>
             ))}
           </div>
