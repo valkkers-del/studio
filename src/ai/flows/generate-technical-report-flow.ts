@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Fluxo GenAI para geração de Laudo Técnico de Auditoria Patrimonial.
@@ -39,25 +40,22 @@ export async function generateTechnicalReport(input: TechnicalReportInput): Prom
     model: 'googleai/gemini-2.5-flash',
     input: input,
     prompt: `
-      Você é um perito em agronegócio e auditoria de terras rurais de elite.
-      Sua tarefa é gerar um Laudo Técnico de Auditoria Patrimonial para a propriedade "{{propertyName}}".
+      Você é um perito em agronegócio e auditoria de terras rurais de elite em Morro Agudo/SP.
+      Sua tarefa é gerar um Laudo Técnico de Auditoria Patrimonial para a propriedade ${input.propertyName}.
 
       DADOS DE MERCADO (Amostragem):
-      Preço Médio por Alqueire: R$ {{averagePricePerAlqueire}}
-      {{#each samplingData}}
-      - {{source}}: R$ {{valuePerAlqueire}} ({{description}})
-      {{/each}}
-
+      Preço Médio por Alqueire na Simulação: R$ ${input.averagePricePerAlqueire.toLocaleString('pt-BR')}
+      
       CONFORMIDADE JURÍDICA:
-      - CAR: {{#if complianceStatus.car}}Regular{{else}}Pendente{{/if}}
-      - CCIR: {{#if complianceStatus.ccir}}Regular{{else}}Pendente{{/if}}
-      - ITR: {{#if complianceStatus.itr}}Regular{{else}}Pendente{{/if}}
-      - Georreferenciamento: {{#if complianceStatus.geo}}Regular{{else}}Pendente{{/if}}
+      - CAR: ${input.complianceStatus.car ? 'Regular' : 'Pendente'}
+      - CCIR: ${input.complianceStatus.ccir ? 'Regular' : 'Pendente'}
+      - ITR: ${input.complianceStatus.itr ? 'Regular' : 'Pendente'}
+      - Georreferenciamento: ${input.complianceStatus.geo ? 'Regular' : 'Pendente'}
 
       INSTRUÇÕES:
       1. Use um tom altamente profissional, técnico e sofisticado.
       2. Na "argumentação", explique por que a média de mercado faz sentido para esta região e como a regularidade das certidões impacta a liquidez e segurança do ativo.
-      3. Seja assertivo nas conclusões.
+      3. Seja assertivo nas conclusões. NÃO deixe marcas de substituição como {{...}} no texto final.
     `,
     output: {schema: TechnicalReportOutputSchema},
   });
