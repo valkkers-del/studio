@@ -2,9 +2,9 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { PropertyHeader } from "@/components/agro/property-header";
 import { KPISection } from "@/components/agro/kpi-section";
-import { GeoMap } from "@/components/agro/geo-map";
 import { NDVIPanel } from "@/components/agro/ndvi-panel";
 import { MarketTicker } from "@/components/agro/market-ticker";
 import { EnvironmentalAlert } from "@/components/agro/environmental-alert";
@@ -18,6 +18,12 @@ import { useToast } from "@/hooks/use-toast";
 import { downloadFile, generateLaudoText } from "@/lib/export-utils";
 import { getMarketData, getProductionData, PROPERTY_DATA, formatCurrency, formatNumber } from "@/lib/property-data";
 
+// Importação dinâmica do mapa para evitar erros de SSR (window is not defined)
+const GeoMap = dynamic(() => import("@/components/agro/geo-map").then((mod) => mod.GeoMap), {
+  ssr: false,
+  loading: () => <div className="aspect-[16/9] bg-muted/20 animate-pulse rounded-[32px] flex items-center justify-center text-[10px] font-black uppercase tracking-widest">Carregando Mapa...</div>
+});
+
 export default function AgroVLSApp() {
   const [activeTab, setActiveTab] = useState('home');
   const [loading, setLoading] = useState(false);
@@ -30,7 +36,6 @@ export default function AgroVLSApp() {
       description: "Processando argumentação jurídica para Gleba 1C...",
     });
 
-    // Simula processamento e baixa laudo
     setTimeout(() => {
       const market = getMarketData();
       const prod = getProductionData();
@@ -131,7 +136,6 @@ export default function AgroVLSApp() {
   );
 }
 
-// Inline helper
 function ArrowRight(props: any) {
   return (
     <svg
