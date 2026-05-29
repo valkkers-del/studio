@@ -7,10 +7,10 @@ import { CheckCircle2, History, ShieldCheck } from "lucide-react";
 
 export function EnvironmentalAlert() {
   const status = [
-    { label: "CAR", status: "Pago & Ativo", date: "Certificado Regular" },
+    { label: "CAR", status: "Pago & Ativo", date: "Certificado Regularizado" },
     { label: "CCIR", status: "Pago & Ativo", date: "Anuidade Quitada" },
-    { label: "ITR", status: "Pago & Ativo", date: "Exercício Regularizado" },
-    { label: "GEO", status: "Averbado", date: "Georreferenciamento Ok" },
+    { label: "ITR", status: "Pago & Ativo", date: "Exercício Integralizado" },
+    { label: "ATR", status: "Pago & Ativo", date: "Métrica Consecana 2026" },
   ];
 
   return (
@@ -36,7 +36,7 @@ export function EnvironmentalAlert() {
       <div className="pt-2">
         <button className="w-full py-4 rounded-2xl border border-dashed border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:border-primary transition-all flex items-center justify-center gap-2">
            <History className="w-4 h-4" />
-           Auditar Histórico de Conformidade
+           Auditar Histórico de Conformidade Plena
         </button>
       </div>
     </div>

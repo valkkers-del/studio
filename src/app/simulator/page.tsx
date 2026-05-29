@@ -51,7 +51,6 @@ export default function SimuladorDeValores() {
     })
 
     try {
-      // Chama o fluxo de IA que definimos anteriormente
       const aiReport = await generateTechnicalReport({
         propertyName: PROPERTY_DATA.name,
         samplingData: market.regionalResearch.map((r: any) => ({

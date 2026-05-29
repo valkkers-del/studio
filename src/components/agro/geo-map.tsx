@@ -15,53 +15,68 @@ export function GeoMap() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (typeof window === "undefined" || !mapContainerRef.current || mapRef.current) return;
+    if (typeof window === "undefined" || !mapContainerRef.current) return;
+
+    let isMounted = true;
 
     const initMap = async () => {
-      const L = (await import("leaflet")).default;
-      await import("leaflet/dist/leaflet.css");
+      try {
+        const L = (await import("leaflet")).default;
+        if (!isMounted) return;
+        
+        await import("leaflet/dist/leaflet.css");
+        if (!isMounted) return;
 
-      const map = L.map(mapContainerRef.current!, {
-        center: [PROPERTY_DATA.centroidCoords.latDecimal, PROPERTY_DATA.centroidCoords.lngDecimal],
-        zoom: 17,
-        zoomControl: false,
-        attributionControl: false
-      });
+        // Proteção contra inicialização duplicada (comum em Strict Mode do React)
+        if (mapRef.current || (mapContainerRef.current as any)?._leaflet_id) {
+          return;
+        }
 
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19
-      }).addTo(map);
+        const map = L.map(mapContainerRef.current!, {
+          center: [PROPERTY_DATA.centroidCoords.latDecimal, PROPERTY_DATA.centroidCoords.lngDecimal],
+          zoom: 17,
+          zoomControl: false,
+          attributionControl: false
+        });
 
-      const polyCoords: any[] = [
-        [PROPERTY_DATA.centroidCoords.latDecimal + 0.002, PROPERTY_DATA.centroidCoords.lngDecimal - 0.003],
-        [PROPERTY_DATA.centroidCoords.latDecimal + 0.002, PROPERTY_DATA.centroidCoords.lngDecimal + 0.003],
-        [PROPERTY_DATA.centroidCoords.latDecimal - 0.002, PROPERTY_DATA.centroidCoords.lngDecimal + 0.003],
-        [PROPERTY_DATA.centroidCoords.latDecimal - 0.002, PROPERTY_DATA.centroidCoords.lngDecimal - 0.003],
-      ];
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19
+        }).addTo(map);
 
-      L.polygon(polyCoords, {
-        color: "oklch(72% 0.1 85)", 
-        fillColor: "oklch(72% 0.1 85)",
-        fillOpacity: 0.2,
-        weight: 2
-      }).addTo(map).bindPopup("<b>GLEBA 1C</b><br>10 Alqueires Auditados");
+        const polyCoords: any[] = [
+          [PROPERTY_DATA.centroidCoords.latDecimal + 0.002, PROPERTY_DATA.centroidCoords.lngDecimal - 0.003],
+          [PROPERTY_DATA.centroidCoords.latDecimal + 0.002, PROPERTY_DATA.centroidCoords.lngDecimal + 0.003],
+          [PROPERTY_DATA.centroidCoords.latDecimal - 0.002, PROPERTY_DATA.centroidCoords.lngDecimal + 0.003],
+          [PROPERTY_DATA.centroidCoords.latDecimal - 0.002, PROPERTY_DATA.centroidCoords.lngDecimal - 0.003],
+        ];
 
-      const customIcon = L.divIcon({
-        className: 'bg-primary w-4 h-4 rounded-full border-2 border-white shadow-xl',
-        iconSize: [16, 16]
-      });
+        L.polygon(polyCoords, {
+          color: "oklch(72% 0.1 85)", 
+          fillColor: "oklch(72% 0.1 85)",
+          fillOpacity: 0.2,
+          weight: 2
+        }).addTo(map).bindPopup("<b>GLEBA 1C</b><br>10 Alqueires Auditados");
 
-      L.marker([PROPERTY_DATA.centroidCoords.latDecimal, PROPERTY_DATA.centroidCoords.lngDecimal], { icon: customIcon })
-        .addTo(map)
-        .bindPopup(PROPERTY_DATA.name);
+        const customIcon = L.divIcon({
+          className: 'bg-primary w-4 h-4 rounded-full border-2 border-white shadow-xl',
+          iconSize: [16, 16]
+        });
 
-      mapRef.current = map;
-      setMapReady(true);
+        L.marker([PROPERTY_DATA.centroidCoords.latDecimal, PROPERTY_DATA.centroidCoords.lngDecimal], { icon: customIcon })
+          .addTo(map)
+          .bindPopup(PROPERTY_DATA.name);
+
+        mapRef.current = map;
+        setMapReady(true);
+      } catch (error) {
+        console.error("Erro ao carregar o mapa:", error);
+      }
     };
 
     initMap();
 
     return () => {
+      isMounted = false;
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -72,14 +87,13 @@ export function GeoMap() {
   const handleExportGoogleEarth = () => {
     const lat = PROPERTY_DATA.centroidCoords.latDecimal;
     const lng = PROPERTY_DATA.centroidCoords.lngDecimal;
-    // Link direto para busca de coordenadas no Google Earth Web
-    const url = `https://earth.google.com/web/search/${lat},${lng}`;
+    const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
     
     window.open(url, '_blank');
     
     toast({
-      title: "Exportando para Google Earth",
-      description: "Abrindo localização real da Gleba 1C no navegador.",
+      title: "Abrindo Localização Real",
+      description: "Navegando para as coordenadas da Gleba 1C.",
     });
   };
 
